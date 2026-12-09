@@ -1,0 +1,13 @@
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+.env
+.env.*
+# downloaded audio and generated manifests (rebuild with scripts/build_testset.py)
+/data/testset/*
+!/data/testset/SOURCES.md
+/data/testset_ext/
+/results/
+/models/

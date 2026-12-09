@@ -1,0 +1,35 @@
+[project]
+name = "glossa-worship-asr"
+version = "1.0.0"
+description = "Glossa Lab: speech recognition for church services (sermons, Scripture reading, worship songs), built on Qwen3-ASR-1.7B"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.14",
+    "transformers>=5.13",
+    "accelerate>=1.15",
+    "soundfile>=0.13",
+    "librosa>=0.11",
+    "jiwer>=4.0",
+    "num2words>=0.5.14",
+    "huggingface_hub>=1.0",
+    "pyarrow>=20",
+    "numpy",
+    "scipy",
+    "requests",
+    "tqdm",
+    "langid",
+]
+
+[project.urls]
+Homepage = "https://glossa.live"
+Model = "https://huggingface.co/glossa-live/glossa-worship-asr-1.7b"
+Source = "https://github.com/Glossa-live/glossa-songs-model"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
