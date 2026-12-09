@@ -51,6 +51,8 @@ Against the base model, live mode (5-second pieces, language set). Word error ra
 
 On public recordings of real church services, run through Glossa's live captioning service in real time: sermons 4.6% (English) and 9.4% (Spanish), live worship songs 40.1% (Spanish); final captions arrive in 0.46 s (median).
 
+Base-model comparisons were measured with the LoRA adapter applied in bfloat16; the merged weights published here give 11.6% / 8.2% on the first row, and other differences are of the same size.
+
 Full tables and method: [benchmarks](https://github.com/Glossa-live/glossa-songs-model/blob/main/docs/benchmarks.md).
 
 ## Usage
@@ -72,14 +74,16 @@ out = model.generate(**inputs, max_new_tokens=400, do_sample=False)
 print(processor.decode(out[:, inputs["input_ids"].shape[1]:], return_format="parsed")[0]["transcription"])
 ```
 
-Context goes in `prompt=["Iglesia Vida Nueva, Romanos 8"]`. Leave out `language` to auto-detect. For whole recordings, use `scripts/transcribe.py` from the [GitHub repo](https://github.com/Glossa-live/glossa-songs-model): it cuts audio into 30-second windows and carries context forward.
+Context goes in `prompt=["Iglesia Vida Nueva, Romanos 8"]`: earlier text, names or the Bible passage. The model was trained to use context for words and names without copying it. Leave out `language` to auto-detect; on music without speech, both modes return an empty transcript. For whole recordings, use `scripts/transcribe.py` from the [GitHub repo](https://github.com/Glossa-live/glossa-songs-model): it cuts audio into 30-second windows and carries context forward.
 
 ## Limitations
 
 - **Keep windows at 30 seconds or shorter.** On a five-minute window of singing, the model can loop on a repeated line.
 - **English and Spanish only** have been tuned and measured. The base model covers 52 languages; the others are untested.
 - **Singing is still hard.** Lyrics error rates stay between 18% and 40%. Much of the training singing was generated, which is no full substitute for real congregations.
+- **Wordless singing** ("oh-oh", "a-a-a") is transcribed as empty, by design.
 - **Small benchmark.** The church-service results cover 12 excerpts from 6 services plus 2 live songs. Their reference transcripts were made by an audio language model, not by hand.
+- **Possible overlap.** The four English talks in the test set are VoxPopuli test utterances, and other parts of the same parliament sessions were in the training corpora. A Spanish Bible reader may also appear in Multilingual LibriSpeech. Scores on those items may be slightly optimistic.
 
 ## Training
 
